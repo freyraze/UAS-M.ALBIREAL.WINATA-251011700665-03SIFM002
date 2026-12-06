@@ -59,3 +59,9 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::resource('galeri', GaleriAdminController::class)->except('show')->parameters(['galeri' => 'galeri']);
     Route::resource('ulasan', UlasanAdminController::class)->only(['index', 'destroy'])->parameters(['ulasan' => 'ulasan']);
 });
+
+Route::get('/cek-env', function () {
+    $semua = array_merge(getenv(), $_ENV, $_SERVER);
+    $nama = array_filter(array_keys($semua), fn($k) => str_contains($k, 'DB_') || str_contains($k, 'DATABASE') || str_contains($k, 'MYSQL'));
+    return array_values($nama);
+});
